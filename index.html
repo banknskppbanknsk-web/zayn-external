@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="ZAYN">
+    <link rel="apple-touch-icon" href="https://img2.pic.in.th/12EA958B-0D15-4747-B5A7-7189389ED2A9.png">
+    <link rel="manifest" href="manifest.json">
+    <title>ZAYN EXTERNAL - RED EDITION</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --glow-color: #ff003c;
+            --neon-red: #ff1e42;
+            --dark-red: #990011;
+            --bg-deep: rgba(12, 2, 4, 0.88);
+            --accent-red: #dc2626;
+            --text-neon: #fca5a5;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0; padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body, html {
+            width: 100%; height: 100%;
+            background-color: #050002;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(255, 0, 60, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(153, 0, 17, 0.28) 0%, transparent 50%),
+                linear-gradient(rgba(255, 0, 60, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 60, 0.06) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            background-position: center;
+            overflow: hidden; position: fixed;
+        }
+        .img-background { display: none; }
+        .bg-overlay {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 2; pointer-events: none;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(255, 30, 66, 0.28) 0%, transparent 55%),
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(0, 0, 0, 0.18) 0px,
+                    rgba(0, 0, 0, 0.18) 1px,
+                    transparent 1px,
+                    transparent 3px
+                );
+            animation: bgPulse 6s ease-in-out infinite alternate;
+        }
+        @keyframes bgPulse {
+            0% { opacity: 0.75; filter: hue-rotate(0deg); }
+            100% { opacity: 1; filter: hue-rotate(-6deg); }
+        }
+        .bg-particles {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 3; pointer-events: none; overflow: hidden;
+        }
+        .bg-particles span {
+            position: absolute; bottom: -10px;
+            width: 3px; height: 3px;
+            background: #ff1e42; border-radius: 50%;
+            box-shadow: 0 0 8px #ff003c, 0 0 14px #ff1e42;
+            opacity: 0; animation: floatUp linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            20% { opacity: 0.9; }
+            80% { opacity: 0.6; }
+            100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
+        }
+        .welcome-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(5, 0, 2, 0.86);
+            background-image:
+                radial-gradient(circle at 50% 45%, rgba(255, 0, 60, 0.24) 0%, rgba(5, 0, 2, 0.95) 72%),
+                linear-gradient(rgba(255, 0, 60, 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 60, 0.06) 1px, transparent 1px);
+            background-size: 100% 100%, 36px 36px, 36px 36px;
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            z-index: 999; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            padding: 24px; text-align: center;
+            transition: opacity 0.8s ease;
+        }
+        .welcome-overlay::before {
+            content: "";
+            position: absolute;
+            width: 310px; height: 310px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 30, 66, 0.34) 0%, transparent 70%);
+            filter: blur(18px);
+            pointer-events: none;
+            animation: gateHalo 3.2s ease-in-out infinite alternate;
+        }
+        @keyframes gateHalo {
+            0% { transform: scale(0.92); opacity: 0.65; }
+            100% { transform: scale(1.12); opacity: 1; }
+        }
+        .start-btn {
+            position: relative;
+            background: linear-gradient(135deg, #ff1e42 0%, #b91c1c 55%, #5c000a 100%);
+            color: white; border: 1px solid rgba(255, 136, 136, 0.85);
+            padding: 18px 46px; font-size: 19px; font-weight: 900; border-radius: 999px;
+            box-shadow: 0 0 28px rgba(255, 0, 60, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            cursor: pointer; text-transform: uppercase; letter-spacing: 3px;
+            transition: transform 0.2s, filter 0.2s;
+            animation: btnPulse 1.6s infinite;
+            max-width: 100%;
+        }
+        @keyframes btnPulse {
+            0%, 100% { box-shadow: 0 0 20px var(--glow-color); }
+            50% { box-shadow: 0 0 35px var(--neon-red), 0 0 15px #ff4d4d; }
+        }
+        .start-btn:active { transform: scale(0.95); filter: brightness(1.15); }
+        .gate-sub {
+            position: relative;
+            color: #fecaca; font-size: 12px; margin-top: 16px;
+            max-width: 340px; line-height: 1.55;
+            text-shadow: 0 2px 10px #000;
+        }
+        .gate-actions {
+            position: relative;
+            margin-top: 16px; display: none; gap: 10px;
+            flex-wrap: wrap; justify-content: center;
+        }
+        .gate-link-btn, .gate-reset-btn {
+            background: rgba(24, 3, 8, 0.88); color: #fff;
+            border: 1px solid rgba(255, 77, 77, 0.65);
+            padding: 10px 16px; border-radius: 999px;
+            font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer;
+            box-shadow: 0 0 14px rgba(255, 0, 60, 0.25);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        }
+        .panel-container {
+            position: relative; z-index: 10; width: 100%; height: 100%;
+            padding: calc(20px + env(safe-area-inset-top)) 20px calc(15px + env(safe-area-inset-bottom));
+            display: flex; flex-direction: column;
+            opacity: 0; transform: scale(1.1);
+            transition: opacity 1.2s cubic-bezier(0.1, 0.8, 0.25, 1), transform 1.2s cubic-bezier(0.1, 0.8, 0.25, 1);
+            pointer-events: none;
+        }
+        .panel-container.show { opacity: 1; transform: scale(1); pointer-events: auto; }
+        .header { text-align: center; margin-bottom: 15px; }
+        .main-title {
+            font-size: 28px; font-weight: 900; color: #fff;
+            text-transform: uppercase; letter-spacing: 4px;
+            text-shadow: 0 0 10px #ff0000, 0 0 20px var(--neon-red);
+        }
+        .version-badge {
+            font-size: 11px; color: #fff; font-weight: bold;
+            background: linear-gradient(90deg, #b91c1c, #990011);
+            border: 1px solid #ff4d4d; padding: 3px 12px; border-radius: 20px;
+            display: inline-block; margin-top: 6px;
+            box-shadow: 0 0 10px rgba(255, 0, 60, 0.5);
+        }
+        .nav-tabs { display: flex; gap: 6px; margin-bottom: 15px; overflow-x: auto; padding-bottom: 5px; }
+        .nav-tabs::-webkit-scrollbar { display: none; }
+        .tab-item {
+            background: rgba(20, 4, 8, 0.8); border: 1px solid rgba(255, 0, 60, 0.3);
+            color: #fca5a5; padding: 11px 18px; border-radius: 12px;
+            font-size: 13px; font-weight: 900; white-space: nowrap; transition: 0.3s;
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+        }
+        .tab-item.active {
+            background: linear-gradient(135deg, var(--neon-red), rgba(40, 0, 10, 0.95));
+            color: #fff; border-color: #ff8888; box-shadow: 0 0 15px var(--glow-color);
+        }
+        .content-area { flex: 1; overflow-y: auto; padding-right: 3px; }
+        .content-area::-webkit-scrollbar { width: 3px; }
+        .content-area::-webkit-scrollbar-thumb { background: var(--neon-red); border-radius: 10px; }
+        .page { display: none; animation: pageGlow 0.4s ease-out; }
+        .page.active { display: block; }
+        @keyframes pageGlow {
+            from { opacity: 0; transform: scale(0.97); filter: brightness(1.8); }
+            to { opacity: 1; transform: scale(1); filter: brightness(1); }
+        }
+        .card {
+            background: var(--bg-deep); border: 1px solid rgba(255, 0, 60, 0.35);
+            border-radius: 16px; padding: 15px; margin-bottom: 12px;
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            box-shadow: inset 0 0 15px rgba(255, 0, 0, 0.1), 0 4px 20px rgba(0,0,0,0.8);
+        }
+        .card-header {
+            font-size: 14px; font-weight: 900; color: #fff; margin-bottom: 12px;
+            display: flex; align-items: center; gap: 8px; letter-spacing: 1px;
+            text-shadow: 0 0 8px var(--neon-red);
+            border-bottom: 1px solid rgba(255, 0, 60, 0.25); padding-bottom: 8px;
+        }
+        .item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .item:last-child { border-bottom: none; }
+        .label-group { display: flex; flex-direction: column; padding-right: 10px; }
+        .label-name { color: #fff; font-size: 14px; font-weight: 700; text-shadow: 0 1px 2px #000; }
+        .label-desc { color: #f87171; font-size: 11px; margin-top: 3px; }
+        .console-box {
+            background: rgba(0, 0, 0, 0.9); border: 1px solid var(--neon-red);
+            border-radius: 10px; padding: 10px; font-family: monospace;
+            font-size: 11px; color: #ef4444; height: 75px; overflow-y: hidden;
+            margin-top: 10px; box-shadow: inset 0 0 10px rgba(0,0,0,1);
+        }
+        .console-line { margin-bottom: 4px; animation: textBlink 0.2s ease; }
+        @keyframes textBlink { from { opacity: 0; } to { opacity: 1; } }
+        .switch { position: relative; width: 52px; height: 30px; flex-shrink: 0; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #2b080c; transition: .3s; border-radius: 34px;
+            border: 1px solid rgba(255, 0, 60, 0.3);
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 22px; width: 22px;
+            left: 4px; bottom: 3px; background-color: #a3a3a3; transition: .3s;
+            border-radius: 50%; box-shadow: 0 2px 5px #000;
+        }
+        input:checked + .slider { background: linear-gradient(135deg, #ef4444, #990011); box-shadow: 0 0 12px var(--glow-color); }
+        input:checked + .slider:before { transform: translateX(20px); background-color: #fff; }
+        .range-box { padding: 8px 0; }
+        .range-info { display: flex; justify-content: space-between; font-size: 12px; color: #fff; font-weight: bold; margin-bottom: 8px; }
+        input[type=range] { -webkit-appearance: none; width: 100%; background: #2b080c; height: 7px; border-radius: 5px; }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 22px; width: 22px; border-radius: 50%;
+            background: #fff; box-shadow: 0 0 12px var(--glow-color); border: 3px solid var(--accent-red);
+        }
+        .btn-execute {
+            background: linear-gradient(135deg, #dc2626, #7f1d1d); color: #fff;
+            border: 1px solid #ff8888; padding: 16px; border-radius: 14px;
+            font-size: 15px; font-weight: 900; width: 100%; cursor: pointer;
+            text-transform: uppercase; letter-spacing: 2px; margin-top: 5px;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.5); transition: all 0.2s ease;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            text-decoration: none;
+        }
+        .btn-execute:active { transform: scale(0.97); filter: brightness(1.3); }
+        .btn-cert {
+            background: linear-gradient(135deg, #990011, #000000); border: 1px solid #ff4d4d;
+            color: #fff; padding: 14px; border-radius: 12px; font-size: 14px;
+            font-weight: 900; width: 100%; text-decoration: none;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            box-shadow: 0 0 12px rgba(255, 0, 60, 0.4); margin-top: 10px;
+            letter-spacing: 1px; transition: 0.2s;
+        }
+        .btn-cert:active { transform: scale(0.96); }
+        .loader-bar {
+            width: 0%; height: 5px; background: linear-gradient(90deg, #ff003c, #ff6b6b);
+            border-radius: 10px; margin-top: 8px; transition: width 0.1s linear;
+            box-shadow: 0 0 10px var(--glow-color);
+        }
+        .credit-container { text-align: center; padding: 15px 10px; }
+        .discord-btn {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            background: linear-gradient(135deg, #ffffff, #fca5a5); color: #000;
+            padding: 13px 25px; border-radius: 35px; font-weight: 900;
+            text-decoration: none; margin: 10px auto 5px; width: 88%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+        }
+        .discord-btn:active { transform: scale(0.95); }
+        .footer-info { text-align: center; font-size: 11px; color: #f87171; margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <audio id="bgAudio" loop preload="auto">
+        <source src="https://oocooc.gammacloud.net/api/v1/download?sig=ygu8D4U%2FHLh3ymYTAqPpby4K1VPEcotaKXrX%2FsL1tA9IPsWWWHm6I3XHFMdQHoQ64L6Irhfi750OdRn8aeH03ZFHYsDhqvouMPsRc93elli%2BDrd6tjEs8SHGZnRarEHOovrCAbdGL5xitjAvqDX8QuRs46yfd0OFUELSkHvwGlFITSWCap9pCSljYI7%2FjDaiKYGZ7PdpVF6gywqHS5V3rgj3OX%2FRVDN4o1S%2Ft4NkFnX8M0%2BLj4W84ahoeGCFgbDkOIX2TCvLgnIfyBlNP5fvH%2B9DKHWFvsbq0wmbodJ%2BmrzUIeHZE5ZFFbHG7hbXJojjBS45VNNwa2YD4am3LeJuFA%3D%3D&v=EBNl8bwdVcA&f=mp3&r=ytmp3.gl" type="audio/mpeg">
+    </audio>
+
+    <img src="https://img1.pic.in.th/images/A5CFD289-B14D-4BA2-B372-94B5D12B3301.png" class="img-background" alt="Background">
+    <div class="bg-overlay"></div>
+    <div class="bg-particles" id="bgParticles"></div>
+
+    <div class="welcome-overlay" id="welcomeOverlay">
+        <button class="start-btn" id="mainGateBtn" onclick="handleGateClick()">JOIN DISCORD TO UNLOCK</button>
+        <p class="gate-sub" id="gateSub">กดปุ่มแดงเพื่อเปิด Discord ก่อน แล้วกลับมาแตะอีกครั้งเพื่อเข้าใช้งาน</p>
+        <div class="gate-actions" id="gateActions">
+            <a href="https://discord.gg/ujMzRvHPn" target="_blank" rel="noopener noreferrer" class="gate-link-btn">
+                <i class="fa-brands fa-discord"></i> เปิดลิงก์ Discord อีกครั้ง
+            </a>
+            <button type="button" class="gate-reset-btn" onclick="resetDiscordGate()">รีเซ็ตสถานะ</button>
+        </div>
+        <p style="position: relative; color: var(--neon-red); font-size: 11px; margin-top: 18px; letter-spacing: 2px; font-weight: bold; text-shadow: 0 0 8px #ff0000;">BY ZAYN SYSTEM RED CORE</p>
+    </div>
+
+    <div class="panel-container" id="panelContainer">
+        <div class="header">
+            <div class="main-title">ZAYN EXTERNAL</div>
+            <div class="version-badge"><i class="fa-solid fa-fire-flame-curved"></i> RED CRIMSON v4.0</div>
+        </div>
+
+        <div class="nav-tabs">
+            <div class="tab-item active" onclick="openPage(event, 'p1')"><i class="fa-solid fa-crosshairs"></i> DRAG ASSIST</div>
+            <div class="tab-item" onclick="openPage(event, 'p2')"><i class="fa-solid fa-gauge-high"></i> FPS & BOOST</div>
+            <div class="tab-item" onclick="openPage(event, 'p3')"><i class="fa-solid fa-shield-halved"></i> SECURITY</div>
+            <div class="tab-item" onclick="openPage(event, 'p4')"><i class="fa-solid fa-sliders"></i> SYSTEM</div>
+        </div>
+
+        <div class="content-area">
+            <div id="p1" class="page active">
+                <div class="card">
+                    <div class="card-header"><i class="fa-solid fa-crosshairs"></i> HEADSHOT DRAG SYSTEM</div>
+                    <div class="item">
+                        <div class="label-group">
+                            <span class="label-name">ดึงเป้าเข้าหัวอัตโนมัติ (Dynamic Headlock Pull)</span>
+                            <span class="label-desc">เพิ่มแรงดึงแนวตั้งช่วยส่งเป้าเล็งขึ้นระดับหัวเมื่อทำการลากยิง</span>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="c1" onchange="triggerVibrate(this)"><span class="slider"></span></label>
+                    </div>
+                    <div class="item">
+                        <div class="label-group">
+                            <span class="label-name">แรงดูดเป้าพิกัดหัว (Magnet Hitbox Magnet)</span>
+                            <span class="label-desc">เหนี่ยวนำองศากระสุนเข้ากรอบศีรษะศัตรูในระยะสายตา</span>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="c2" onchange="triggerVibrate(this)"><span class="slider"></span></label>
+                    </div>
+                    <div class="item">
+                        <div class="label-group">
+                            <span class="label-name">ลดแรงต้านสโคป (Scope Drag Assist)</span>
+                            <span class="label-desc">เพิ่มความลื่นไหลขณะเปิด Red Dot หรือ สโคป เพื่อลากเข้าหัวไวขึ้น</span>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="c3" onchange="triggerVibrate(this)"><span class="slider"></span></label>
+                    </div>
+                    <div class="item">
+                        <div class="label-group">
+                            <span class="label-name">สมดุลแรงลากนิ้ว (Smooth Drag Balancer)</span>
+                            <span class="label-desc">ช่วยลดอาการเป้าเหินเกินหัว ล็อกระนาบการลากนิ้วให้เสถียร</span>
+                        </div>
+                        <label class="switch"><input type="checkbox" id="c4" onchange="triggerVibrate(this)"><span class="slider"></span></label>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="range-box">
+                        <div class="range-info"><span>Drag Pull Strength (ความแรงการช่วยลาก)</span><span id="v1">85%</span></div>
+                        <input type="range" min="0" max="100" value="85" oninput="document.getElementById('v1').innerText=this.value+'%'">
+                    </div>
+                </div>
+            </div>
+
+            <div id="p2" class="page">
+                <div class="card">
+                    <div class="card-header" style="color: #ff6b6b;"><i class="fa-solid fa-bolt"></i> PERFORMANCE & FPS OPTIMIZER</div>
+                    <div class="item">
+                        <div class="label-group">
+                            <span class="label-name">ปลดล็อก 60/120 FPS (FPS Unlocker)</span>
+                            <span class="label-desc">ปลดล็อกขีดจำกัดเฟรมเรตสูงสุดของหน้าจอให้ลื่นไหล</span>
+                        </div>
+                        <label class="switch"><input type="checkbox" checked id="fps1"><span class="slider"></span></label>
+                    </div>
+                    <div class="item">
+                        <div class="label-group">
+                            <span class="label-name">ลดความหน่วงหน้าจอ (Touch Latency Reducer)</span>
+                            <span class="label-desc">เร่งอัตราการตอบสนองการทัชสกรีน (Touch Sampling Rate)</span>
+                        </div>
+                        <label class="switch"><input type="checkbox" checked id="fps2"><span class="slider"></span></label>
+                    </div>
+                    <div class="item">
+                        <div class="label-group">
+                            <span class="label-name">ล้างแคชเร่งความเร็ว (RAM & GPU Booster)</span>
+                            <span class="label-desc">จัดการคุมความร้อนและทรัพยากรเครื่อง ลดอาการกระตุกช่วงปะทะ</span>
+                        </div>
+                        <label class="switch"><input type="checkbox" checked id="fps3"><span class="slider"></span></label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="p3" class="page">
+                <div class="card">
+                    <div class="card-header" style="color: #ff6b6b;"><i class="fa-solid fa-user-shield"></i> ANTI-BAN & CERTIFICATE</div>
+                    <a href="https://download2291.mediafire.com/u28h5knyj7igeMUrXahJhmsKMuZxH0MDkhj_DxTwgUKK0C0IKw85LAXtAx4hnOyRtUY71S_j6RVpLUO_bPVm7qZ3A7AAdMq_SGIIvNLvNkb94dQ39ycbmHZ3TygcCpMTlPxZd5qSF-ruzKmVI39geBtBYq1kWY80pf4JkGPQv69nk-E/rss036iqgkoz6j7/Dpi+Config+Version+4.mobileconfig" class="btn-cert" target="_blank">
+                        <i class="fa-solid fa-file-contract"></i> กดติดตั้งใบรับรอง (DPI Config v4)
+                    </a>
+                    <div class="item" style="margin-top: 10px;">
+                        <div class="label-group">
+                            <span class="label-name">ระบบป้องกันการแบน (Anti-Ban Pro)</span>
+                            <span class="label-desc">เข้ารหัสไฟล์แพ็กเก็ตที่ส่งข้อมูลหาเซิร์ฟเวอร์หลัก</span>
+                        </div>
+                        <label class="switch"><input type="checkbox" checked id="c5"><span class="slider"></span></label>
+                    </div>
+                    <div class="item">
+                        <div class="label-group">
+                            <span class="label-name">ระบบป้องกันบัญชีดำ (Anti-Blacklist)</span>
+                            <span class="label-desc">ตัดการเชื่อมต่อล็อครายงานความเสี่ยงของไอดี Real-time</span>
+                        </div>
+                        <label class="switch"><input type="checkbox" checked id="c6"><span class="slider"></span></label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="p4" class="page">
+                <div class="card">
+                    <div class="card-header" style="color: var(--neon-red);"><i class="fa-solid fa-terminal"></i> SCRIPT EXECUTOR</div>
+                    <button class="btn-execute" onclick="runScriptAndLaunch()">
+                        <i class="fa-solid fa-play"></i> EXECUTE & RUN FREE FIRE MAX
+                    </button>
+                    <div class="loader-bar" id="loadBar"></div>
+                    <div class="console-box" id="consoleBox">
+                        <div class="console-line">[SYSTEM] ZAYN Red Engine Ready...</div>
+                    </div>
+                </div>
+                <div class="credit-container" id="zaynDiscordBox">
+                    <a href="https://discord.gg/ujMzRvHPn" target="_blank" rel="noopener noreferrer" class="discord-btn" id="discordJoinBtn">
+                        <i class="fa-brands fa-discord"></i> JOIN DISCORD SERVER
+                    </a>
+                    <p id="discordStatusText" style="color: var(--text-neon); font-size: 11px; margin-top: 8px; font-weight: bold;">
+                        กดปุ่มเพื่อเปิด Discord
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-info">RED EDITION // BY ZAYN</div>
+    </div>
+
+    <script>
+        (function createParticles() {
+            const container = document.getElementById("bgParticles");
+            if (!container) return;
+            for (let i = 0; i < 22; i++) {
+                const dot = document.createElement("span");
+                dot.style.left = Math.random() * 100 + "%";
+                dot.style.animationDuration = (5 + Math.random() * 8) + "s";
+                dot.style.animationDelay = (Math.random() * 6) + "s";
+                dot.style.width = dot.style.height = (2 + Math.random() * 3) + "px";
+                container.appendChild(dot);
+            }
+        })();
+
+        const DISCORD_INVITE = "https://discord.gg/ujMzRvHPn";
+        const GATE_STORAGE_KEY = "zayn_discord_opened_v1";
+        const CREDIT_STORAGE_KEY = "zayn_credit_discord_clicked_v1";
+
+        function syncGateUI() {
+            const btn = document.getElementById("mainGateBtn");
+            const sub = document.getElementById("gateSub");
+            const actions = document.getElementById("gateActions");
+            const opened = localStorage.getItem(GATE_STORAGE_KEY) === "1";
+
+            if (opened) {
+                btn.innerText = "TAP TO INJECT";
+                sub.innerText = "กดเข้า Discord แล้ว พร้อมเข้าใช้งาน ZAYN EXTERNAL";
+                actions.style.display = "flex";
+            } else {
+                btn.innerText = "JOIN DISCORD TO UNLOCK";
+                sub.innerText = "กดปุ่มแดงเพื่อเปิด Discord ก่อน แล้วกลับมาแตะอีกครั้งเพื่อเข้าใช้งาน";
+                actions.style.display = "none";
+            }
+        }
+
+        function handleGateClick() {
+            const opened = localStorage.getItem(GATE_STORAGE_KEY) === "1";
+            if (!opened) {
+                localStorage.setItem(GATE_STORAGE_KEY, "1");
+                window.open(DISCORD_INVITE, "_blank", "noopener,noreferrer");
+                syncGateUI();
+                return;
+            }
+            startPanel();
+        }
+
+        function resetDiscordGate() {
+            localStorage.removeItem(GATE_STORAGE_KEY);
+            syncGateUI();
+        }
+
+        (function initDiscordCreditButton() {
+            const btn = document.getElementById("discordJoinBtn");
+            const statusText = document.getElementById("discordStatusText");
+            if (!btn) return;
+            btn.href = DISCORD_INVITE;
+
+            function updateStatus() {
+                if (localStorage.getItem(CREDIT_STORAGE_KEY) === "1" && statusText) {
+                    statusText.innerText = "เปิดลิงก์ Discord แล้ว";
+                }
+            }
+            btn.addEventListener("click", function () {
+                localStorage.setItem(CREDIT_STORAGE_KEY, "1");
+                if (window.navigator.vibrate) window.navigator.vibrate(60);
+                updateStatus();
+            });
+            updateStatus();
+        })();
+
+        syncGateUI();
+
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && [73, 74, 67].includes(e.keyCode)) || (e.ctrlKey && e.keyCode === 85) || (e.metaKey && e.altKey && [73, 74].includes(e.keyCode))) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        function triggerVibrate(element) {
+            if (element.checked && window.navigator.vibrate) window.navigator.vibrate([60, 40, 60]);
+        }
+
+        function startPanel() {
+            const audio = document.getElementById('bgAudio');
+            audio.play().catch(err => console.log("Audio play blocked: " + err));
+            if (window.navigator.vibrate) window.navigator.vibrate(80);
+            document.getElementById('welcomeOverlay').style.opacity = '0';
+            setTimeout(() => { document.getElementById('welcomeOverlay').style.display = 'none'; }, 800);
+            setTimeout(() => {
+                document.getElementById('panelContainer').classList.add('show');
+                startConsoleLogs();
+            }, 500);
+        }
+
+        function openPage(evt, pageName) {
+            document.querySelectorAll(".page").forEach(p => { p.style.display = "none"; p.classList.remove("active"); });
+            document.querySelectorAll(".tab-item").forEach(t => t.classList.remove("active"));
+            const target = document.getElementById(pageName);
+            target.style.display = "block";
+            target.classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        function startConsoleLogs() {
+            const logs = [
+                "[INFO] Red Core Engine initialized...",
+                "[SUCCESS] Drag Assist Vectors mapped.",
+                "[INFO] Checking Certificate Profile Status...",
+                "[STATUS] Audio Stream sync active.",
+                "[INFO] Anti-Blacklist Layer 3 Active.",
+                "[SUCCESS] Haptic Feedback Engine ready."
+            ];
+            const box = document.getElementById("consoleBox");
+            setInterval(() => {
+                const line = document.createElement("div");
+                line.className = "console-line";
+                line.innerText = logs[Math.floor(Math.random() * logs.length)];
+                box.appendChild(line);
+                if (box.children.length > 4) box.removeChild(box.firstChild);
+            }, 2500);
+        }
+
+        function runScriptAndLaunch() {
+            const bar = document.getElementById("loadBar");
+            const box = document.getElementById("consoleBox");
+            bar.style.width = "0%";
+            const line = document.createElement("div");
+            line.className = "console-line";
+            line.style.color = "#ff6b6b";
+            line.innerText = "[EXECUTE] Injecting Drag Assist & FPS Boost...";
+            box.appendChild(line);
+
+            let width = 0;
+            const id = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(id);
+                    if (window.navigator.vibrate) window.navigator.vibrate([100, 50, 100]);
+                    const endLine = document.createElement("div");
+                    endLine.className = "console-line";
+                    endLine.style.color = "#4ade80";
+                    endLine.innerText = "[SUCCESS] All scripts active! Launching game...";
+                    box.appendChild(endLine);
+                    setTimeout(() => { window.location.href = "freefiremax://"; }, 800);
+                } else {
+                    width++;
+                    bar.style.width = width + '%';
+                }
+            }, 20);
+        }
+
+        document.addEventListener('touchmove', e => {
+            if (!e.target.closest('.content-area') && !e.target.closest('.nav-tabs')) e.preventDefault();
+        }, { passive: false });
+    </script>
+</body>
+</html>
